@@ -12,7 +12,7 @@
 #define ANSI_COLOR_CYAN    "\x1b[36m"
 #define ANSI_COLOR_RESET   "\x1b[0m"
 #define TAM_TEXTO 256
-
+//cartoes exemplos
 int main(void) {
     Lista lista = {0};
     if (!adicionarCartao(&lista, "O que cada no de uma lista dupla guarda?",
@@ -24,6 +24,7 @@ int main(void) {
         return EXIT_FAILURE;
     }
 
+    //interface principal
     int executando = 1;
     while (executando) {
         puts(ANSI_COLOR_CYAN "\n========== CARTOES DE ESTUDO ==========" ANSI_COLOR_RESET);
@@ -45,11 +46,11 @@ int main(void) {
                 executando = 0;
                 break;
             default:
-                puts("Opcao invalida.");
+                puts(ANSI_COLOR_RED "Opcao invalida." ANSI_COLOR_RESET);
         }
     }
 
     liberarLista(&lista);
-    puts("Sessao de estudo encerrada.");
+    puts(ANSI_COLOR_YELLOW "Sessao de estudo encerrada." ANSI_COLOR_RESET);
     return EXIT_SUCCESS;
 }

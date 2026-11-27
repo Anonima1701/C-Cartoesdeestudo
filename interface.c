@@ -3,6 +3,7 @@
 #include <stdio.h>
 #include <string.h>
 
+//ler o texto digitado pelo usuario, com tratamento de erros
 static int lerTexto(const char *rotulo, char *texto, size_t capacidade) {
     for (;;) {
         printf("%s", rotulo);
@@ -27,10 +28,11 @@ static int lerTexto(const char *rotulo, char *texto, size_t capacidade) {
         if (texto[strspn(texto, " \t\r")] != '\0') {
             return 1;
         }
-        puts("Digite algum texto.");
+        puts(ANSI_COLOR_CYAN "Digite algum texto." ANSI_COLOR_RESET);
     }
 }
 
+//ler a opcao digitada pelo usuario, com tratamento de erros
 int lerOpcao(void) {
     char entrada[32];
     if (!lerTexto("Opcao: ", entrada, sizeof entrada)) {
@@ -43,7 +45,7 @@ int lerOpcao(void) {
     }
     return opcao;
 }
-
+//Cadastrar cartao
 int cadastrarCartao(Lista *lista) {
     char pergunta[TAM_TEXTO];
     char resposta[TAM_TEXTO];
@@ -55,22 +57,22 @@ int cadastrarCartao(Lista *lista) {
     }
 
     if (adicionarCartao(lista, pergunta, resposta)) {
-        puts("Cartao cadastrado!");
+        puts(ANSI_COLOR_GREEN "Cartao cadastrado!" ANSI_COLOR_RESET);
     } else {
-        puts("Memoria insuficiente para cadastrar o cartao.");
+        puts(ANSI_COLOR_RED "Memoria insuficiente para cadastrar o cartao." ANSI_COLOR_RESET);
     }
     return 1;
 }
 
 int estudar(Lista *lista) {
     if (lista->atual == NULL) {
-        puts("Nenhum cartao pendente. Cadastre um cartao no menu inicial.");
+        puts(ANSI_COLOR_CYAN "Nenhum cartao pendente. Cadastre um cartao no menu inicial." ANSI_COLOR_RESET);
         return 1;
     }
-
+//mostra a resposta do cartao, se o usuario quiser, e permite navegar entre os cartoes
     int mostrarResposta = 0;
     while (lista->atual != NULL) {
-        puts("\n========== ESTUDAR CARTOES ==========");
+        puts(ANSI_COLOR_CYAN "\n========== ESTUDAR CARTOES ==========" ANSI_COLOR_RESET);
         printf("Pendentes: %zu | Aprendidos: %zu\n",
                lista->pendentes, lista->aprendidos);
         printf("\nPergunta: %s\n", lista->atual->pergunta);
@@ -78,11 +80,11 @@ int estudar(Lista *lista) {
             printf("Resposta: %s\n", lista->atual->resposta);
         }
 
-        puts("\n1 - Revelar resposta");
-        puts("2 - Proximo cartao");
-        puts("3 - Voltar ao cartao anterior");
-        puts("4 - Marcar como aprendido e retirar");
-        puts("0 - Voltar ao menu inicial");
+        puts(ANSI_COLOR_GREEN "\n1 - Revelar resposta" ANSI_COLOR_RESET);
+        puts(ANSI_COLOR_YELLOW "2 - Proximo cartao" ANSI_COLOR_RESET);
+        puts(ANSI_COLOR_YELLOW "3 - Voltar ao cartao anterior" ANSI_COLOR_RESET);
+        puts(ANSI_COLOR_GREEN "4 - Marcar como aprendido e retirar" ANSI_COLOR_RESET);
+        puts(ANSI_COLOR_RED "0 - Voltar ao menu inicial" ANSI_COLOR_RESET);
 
         switch (lerOpcao()) {
             case '1':
@@ -93,7 +95,7 @@ int estudar(Lista *lista) {
                     lista->atual = lista->atual->proximo;
                     mostrarResposta = 0;
                 } else {
-                    puts("Voce ja esta no ultimo cartao.");
+                    puts(ANSI_COLOR_CYAN "Voce ja esta no ultimo cartao." ANSI_COLOR_RESET);
                 }
                 break;
             case '3':
@@ -101,23 +103,23 @@ int estudar(Lista *lista) {
                     lista->atual = lista->atual->anterior;
                     mostrarResposta = 0;
                 } else {
-                    puts("Voce ja esta no primeiro cartao.");
+                    puts(ANSI_COLOR_YELLOW "Voce ja esta no primeiro cartao." ANSI_COLOR_RESET);
                 }
                 break;
             case '4':
                 marcarAprendido(lista);
                 mostrarResposta = 0;
-                puts("Cartao retirado da sequencia de estudo.");
+                puts(ANSI_COLOR_GREEN "Cartao retirado da sequencia de estudo." ANSI_COLOR_RESET);
                 break;
             case '0':
                 return 1;
             case EOF:
                 return 0;
             default:
-                puts("Opcao invalida.");
+                puts(ANSI_COLOR_RED "Opcao invalida." ANSI_COLOR_RESET);
         }
     }
 
-    puts("\nVoce aprendeu todos os cartoes!");
+    puts(ANSI_COLOR_GREEN "\nVoce aprendeu todos os cartoes!" ANSI_COLOR_RESET);
     return 1;
 }

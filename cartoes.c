@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+//adiciona um cartao no final da lista, atualizando os ponteiros e o contador de pendentes
 int adicionarCartao(Lista *lista, const char *pergunta,
                     const char *resposta) {
     Cartao *novo = malloc(sizeof *novo);
@@ -26,12 +27,13 @@ int adicionarCartao(Lista *lista, const char *pergunta,
     return 1;
 }
 
+//marca o cartao atual como aprendido, removendo-o da lista e atualizando os ponteiros e contadores
 void marcarAprendido(Lista *lista) {
     Cartao *removido = lista->atual;
     Cartao *anterior = removido->anterior;
     Cartao *proximo = removido->proximo;
 
-    /* Liga os vizinhos e atualiza as extremidades quando necessario. */
+    // Liga os vizinhos e atualiza as extremidades quando necessario. 
     if (anterior != NULL) {
         anterior->proximo = proximo;
     } else {
@@ -50,6 +52,7 @@ void marcarAprendido(Lista *lista) {
     free(removido);
 }
 
+//liberar a lista
 void liberarLista(Lista *lista) {
     while (lista->inicio != NULL) {
         Cartao *removido = lista->inicio;
